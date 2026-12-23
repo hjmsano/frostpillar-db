@@ -2,6 +2,7 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "rootDir": ".",
+    "types": ["node"],
     "outDir": "./.tmp-test-dist",
     "declaration": false,
     "sourceMap": true,
