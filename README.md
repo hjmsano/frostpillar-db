@@ -1232,8 +1232,10 @@ try {
 
 ### Requirements
 
-- Node.js `>=24.0.0`
-- pnpm `>=10.0.0`
+- Node.js 26 (see `.nvmrc`). The published package supports Node.js 24 and later.
+- pnpm 12. The exact version is pinned in `package.json`.
+
+Or open the repository in the Dev Container (`.devcontainer/`), which provides both and installs the dependencies.
 
 ### Development Commands
 
