@@ -209,7 +209,7 @@ const matchesFilterInternal = (
     );
   }
   for (const key in filter) {
-    if (!hasOwn(filter as Record<string, unknown>, key)) continue;
+    if (!hasOwn(filter, key)) continue;
     const condition = (filter as Record<string, unknown>)[key];
     if (isReservedKey(key)) {
       throw new ValidationError(`Filter contains reserved key "${key}".`);

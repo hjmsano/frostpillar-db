@@ -300,7 +300,11 @@ void test('$regex accepts (?:https?) — non-capturing group with inner optional
 void test('$regex accepts ^(?:[a-z]+\\.)?example$ — realistic domain-prefix pattern', () => {
   const document = { _id: 'u1', host: 'www.example' };
   assert.doesNotThrow(() =>
-    matchesFilter(document, { host: { $regex: '^(?:[a-z]+\\.)?example$' } }, caches),
+    matchesFilter(
+      document,
+      { host: { $regex: '^(?:[a-z]+\\.)?example$' } },
+      caches,
+    ),
   );
 });
 
@@ -335,7 +339,11 @@ void test('$regex rejects (?:a{1,10}){1,10} — bounded inside non-capturing, bo
   const document = { _id: 'u1', name: 'aaa' };
   assert.throws(
     () =>
-      matchesFilter(document, { name: { $regex: '(?:a{1,10}){1,10}' } }, caches),
+      matchesFilter(
+        document,
+        { name: { $regex: '(?:a{1,10}){1,10}' } },
+        caches,
+      ),
     ValidationError,
   );
 });
@@ -366,8 +374,7 @@ void test('$regex rejects (aa|a){2,} — alternation group with unbounded brace 
 void test('$regex rejects (?:aa|a){2,} — non-capturing alternation group with unbounded brace repeat', () => {
   const document = { _id: 'u1', name: 'aaa' };
   assert.throws(
-    () =>
-      matchesFilter(document, { name: { $regex: '(?:aa|a){2,}' } }, caches),
+    () => matchesFilter(document, { name: { $regex: '(?:aa|a){2,}' } }, caches),
     ValidationError,
   );
 });
@@ -505,7 +512,7 @@ void test('matchesFilter rejects deeply nested $not filters', () => {
   }
 
   assert.throws(
-    () => matchesFilter(document, { email: condition } as never, caches),
+    () => matchesFilter(document, { email: condition }, caches),
     (error: unknown) =>
       error instanceof ValidationError &&
       error.message.includes('Filter nesting depth exceeds maximum'),
@@ -521,7 +528,7 @@ void test('matchesFilter allows $not filters within nesting depth limit', () => 
   }
 
   assert.doesNotThrow(() =>
-    matchesFilter(document, { email: condition } as never, caches),
+    matchesFilter(document, { email: condition }, caches),
   );
 });
 
@@ -534,10 +541,7 @@ void test('matchesFilter rejects $and wrapping deeply nested $not conditions', (
   }
   const filter = { $and: [{ email: condition }] };
 
-  assert.throws(
-    () => matchesFilter(document, filter as never, caches),
-    ValidationError,
-  );
+  assert.throws(() => matchesFilter(document, filter, caches), ValidationError);
 });
 
 // --- #3 Path depth limits ---

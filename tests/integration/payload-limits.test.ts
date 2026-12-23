@@ -340,13 +340,10 @@ void test('insert counts the generated _id toward maxKeysPerObject', async () =>
 
   try {
     // 4 caller keys + the generated _id = 5 keys in the stored document.
-    await assert.rejects(
-      () => col.insert(objectWithKeys(4) as FrostpillarDocument),
-      ValidationError,
-    );
+    await assert.rejects(() => col.insert(objectWithKeys(4)), ValidationError);
 
     // 3 caller keys + the generated _id = exactly the limit.
-    const id = await col.insert(objectWithKeys(3) as FrostpillarDocument);
+    const id = await col.insert(objectWithKeys(3));
     // The stored document must stay updatable under the same limit: update
     // validates the stored document, generated _id included.
     const result = await col.update({ _id: id }, { $set: { k0: 99 } });
@@ -362,12 +359,9 @@ void test('insert counts the generated _createdAt of a TTL collection toward max
 
   try {
     // 3 caller keys + generated _id + generated _createdAt = 5 keys.
-    await assert.rejects(
-      () => col.insert(objectWithKeys(3) as FrostpillarDocument),
-      ValidationError,
-    );
+    await assert.rejects(() => col.insert(objectWithKeys(3)), ValidationError);
 
-    const id = await col.insert(objectWithKeys(2) as FrostpillarDocument);
+    const id = await col.insert(objectWithKeys(2));
     const result = await col.update({ _id: id }, { $set: { k0: 99 } });
     assert.equal(result.modifiedCount, 1);
   } finally {
@@ -392,11 +386,8 @@ void test('insert counts the generated _id toward maxTotalKeys', async () => {
   const col = database.collection('gen-id-total-keys');
 
   try {
-    await assert.rejects(
-      () => col.insert(objectWithKeys(3) as FrostpillarDocument),
-      ValidationError,
-    );
-    await col.insert(objectWithKeys(2) as FrostpillarDocument);
+    await assert.rejects(() => col.insert(objectWithKeys(3)), ValidationError);
+    await col.insert(objectWithKeys(2));
   } finally {
     await database.close();
   }

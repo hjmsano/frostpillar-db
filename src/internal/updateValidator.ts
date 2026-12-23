@@ -58,7 +58,7 @@ const snapshotUpdateOperations = (
     inputKeyCount += 1;
   }
   return {
-    operations: copy as UpdateOperations,
+    operations: copy,
     inputKeyCount,
   };
 };

@@ -147,11 +147,7 @@ const scanDistinctValues = <TDocument extends FrostpillarDocument>(
   const seenObjectKeys = new Set<string>();
 
   for (const document of documents) {
-    const resolved = getValueByPath(
-      document as Record<string, unknown>,
-      field,
-      pathCache,
-    );
+    const resolved = getValueByPath(document, field, pathCache);
     if (resolved === PATH_NOT_FOUND || resolved === undefined) {
       continue;
     }
@@ -244,11 +240,7 @@ export const extractNumericValues = <TDocument extends FrostpillarDocument>(
 
   const values: number[] = [];
   for (const document of documents) {
-    const resolved = getValueByPath(
-      document as Record<string, unknown>,
-      field,
-      pathCache,
-    );
+    const resolved = getValueByPath(document, field, pathCache);
     if (resolved === PATH_NOT_FOUND || typeof resolved !== 'number') {
       continue;
     }
@@ -604,11 +596,7 @@ const computeFirstLast = <TDocument extends FrostpillarDocument>(
 
   const selectedDoc =
     position === 'first' ? groupDocs[0] : groupDocs[groupDocs.length - 1];
-  const resolved = getValueByPath(
-    selectedDoc as Record<string, unknown>,
-    fieldPath,
-    pathCache,
-  );
+  const resolved = getValueByPath(selectedDoc, fieldPath, pathCache);
   if (resolved === PATH_NOT_FOUND || resolved === undefined) {
     return null;
   }
@@ -636,11 +624,7 @@ const computePush = <TDocument extends FrostpillarDocument>(
 ): unknown[] => {
   const result: unknown[] = [];
   for (const document of groupDocs) {
-    const resolved = getValueByPath(
-      document as Record<string, unknown>,
-      fieldPath,
-      pathCache,
-    );
+    const resolved = getValueByPath(document, fieldPath, pathCache);
     if (resolved === PATH_NOT_FOUND || resolved === undefined) {
       continue;
     }
@@ -903,11 +887,7 @@ export const computeGroupBy = <TDocument extends FrostpillarDocument>(
       const resolvedValues = new Array<unknown>(len);
       const serializedParts = new Array<string>(len);
       for (let i = 0; i < len; i += 1) {
-        const resolved = getValueByPath(
-          document as Record<string, unknown>,
-          validatedField[i],
-          pathCache,
-        );
+        const resolved = getValueByPath(document, validatedField[i], pathCache);
         const value: unknown = resolved !== PATH_NOT_FOUND ? resolved : null;
         resolvedValues[i] = value;
         serializedParts[i] = serializeGroupKey(value);
@@ -927,11 +907,7 @@ export const computeGroupBy = <TDocument extends FrostpillarDocument>(
     // Scalar (string) form: zero-allocation hot path, byte-for-byte the
     // single-field behavior that predates the composite form.
     for (const document of documents) {
-      const resolved = getValueByPath(
-        document as Record<string, unknown>,
-        validatedField,
-        pathCache,
-      );
+      const resolved = getValueByPath(document, validatedField, pathCache);
       const groupKey: unknown = resolved !== PATH_NOT_FOUND ? resolved : null;
       const serialized = serializeGroupKey(groupKey);
 

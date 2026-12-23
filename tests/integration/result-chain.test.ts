@@ -376,14 +376,8 @@ void test('terminal methods throw ClosedDatabaseError after close', async () => 
   );
   await assert.rejects(() => chain.stdDevPop('salary'), ClosedDatabaseError);
   await assert.rejects(() => chain.stdDevSamp('salary'), ClosedDatabaseError);
-  await assert.rejects(
-    () => chain.variancePop('salary'),
-    ClosedDatabaseError,
-  );
-  await assert.rejects(
-    () => chain.varianceSamp('salary'),
-    ClosedDatabaseError,
-  );
+  await assert.rejects(() => chain.variancePop('salary'), ClosedDatabaseError);
+  await assert.rejects(() => chain.varianceSamp('salary'), ClosedDatabaseError);
   await assert.rejects(() => chain.distinct('name'), ClosedDatabaseError);
   await assert.rejects(
     () => chain.groupBy('name', { count: { $count: true } }),

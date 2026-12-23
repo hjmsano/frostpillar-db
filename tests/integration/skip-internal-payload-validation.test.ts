@@ -36,7 +36,7 @@ void test('insert rejects a document with circular references', async () => {
     circular.self = circular;
 
     await assert.rejects(
-      () => col.insert(circular as FrostpillarDocument),
+      () => col.insert(circular),
       (error: unknown) =>
         error instanceof ValidationError && error.message.includes('Circular'),
     );
@@ -234,7 +234,7 @@ void test('upsert path validates documents through insert', async () => {
       () =>
         col.update(
           { _id: 'new-doc' },
-          { $set: { value: BigInt(42) } as unknown as Record<string, unknown> },
+          { $set: { value: BigInt(42) } },
           { upsert: true },
         ),
       (error: unknown) =>

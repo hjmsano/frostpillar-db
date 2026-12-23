@@ -26,10 +26,7 @@ const isLiveIdMatch = (
 ): boolean => {
   const document = toStoredDocument(record.payload);
   if (requireIdMatch && document._id !== id) return false;
-  return !isDocumentExpiredAt(
-    document as Record<string, unknown>,
-    expiryThreshold,
-  );
+  return !isDocumentExpiredAt(document, expiryThreshold);
 };
 
 export const existsWithTtl = async (
@@ -78,11 +75,7 @@ export const idsWithTtl = async (
   const expiryThreshold = computeExpiryThreshold(ttl);
   return records
     .filter(
-      (r) =>
-        !isDocumentExpiredAt(
-          toStoredDocument(r.payload) as Record<string, unknown>,
-          expiryThreshold,
-        ),
+      (r) => !isDocumentExpiredAt(toStoredDocument(r.payload), expiryThreshold),
     )
     .map((r) => toStoredDocument(r.payload)._id);
 };
@@ -135,10 +128,7 @@ export const purgeExpiredRecords = async (
   const expiryThreshold = computeExpiryThreshold(ttl);
   const expiredIds = records
     .filter((r) =>
-      isDocumentExpiredAt(
-        toStoredDocument(r.payload) as Record<string, unknown>,
-        expiryThreshold,
-      ),
+      isDocumentExpiredAt(toStoredDocument(r.payload), expiryThreshold),
     )
     .map((r) => r._id);
   await datastore.deleteByIds(expiredIds);

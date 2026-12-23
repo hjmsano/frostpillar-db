@@ -161,8 +161,8 @@ void test('upsert applies all operators including $unset and $rename', async () 
       {
         $set: { role: 'admin' },
         $inc: { visits: 1 },
-        $unset: { age: true } as unknown as Record<string, unknown>,
-        $rename: { role: 'status' } as unknown as Record<string, unknown>,
+        $unset: { age: true },
+        $rename: { role: 'status' },
       },
       { upsert: true },
     );

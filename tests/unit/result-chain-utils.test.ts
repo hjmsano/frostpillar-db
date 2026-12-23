@@ -142,8 +142,7 @@ interface RankDoc extends FrostpillarDocument {
 const makeDoc = (
   id: string,
   value: unknown,
-): FrostpillarStoredDocument<RankDoc> =>
-  ({ _id: id, value }) as FrostpillarStoredDocument<RankDoc>;
+): FrostpillarStoredDocument<RankDoc> => ({ _id: id, value });
 
 void test('applySort orders values across heterogeneous types by rank', () => {
   // valueRank: undefined=0, null=1, number=2, string=3, boolean=4, object=5
@@ -238,7 +237,7 @@ void test('applySort compares objects deterministically via JSON', () => {
 
 void test('applySort treats missing fields as smallest', () => {
   const docs: FrostpillarStoredDocument<RankDoc>[] = [
-    { _id: 'full', value: 10 } as FrostpillarStoredDocument<RankDoc>,
+    { _id: 'full', value: 10 },
     { _id: 'missing' } as FrostpillarStoredDocument<RankDoc>,
   ];
 
@@ -284,11 +283,10 @@ void test('applySort with limit exercises the topK heap path', () => {
   }
   const docs: FrostpillarStoredDocument<NumDoc>[] = Array.from(
     { length: 20 },
-    (_, index) =>
-      ({
-        _id: `d${String(index)}`,
-        n: (index * 7) % 20, // scrambled
-      }) as FrostpillarStoredDocument<NumDoc>,
+    (_, index) => ({
+      _id: `d${String(index)}`,
+      n: (index * 7) % 20, // scrambled
+    }),
   );
 
   const sorted = applySort(docs, [['n', 1]], pathCache, 5);

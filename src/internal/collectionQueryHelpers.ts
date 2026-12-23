@@ -106,10 +106,7 @@ export const scanRecords = async <TDocument extends FrostpillarDocument>(
 
   for (const record of records) {
     const document = toStoredDocument<TDocument>(record.payload);
-    if (
-      isDocumentExpiredAt(document as Record<string, unknown>, expiryThreshold)
-    )
-      continue;
+    if (isDocumentExpiredAt(document, expiryThreshold)) continue;
     if (!emptyFilter && !matchesFilter(document, filter, ctx.caches)) continue;
     matched.push(document);
     if (!options?.skipMatchLimit && matched.length > effectiveMatchLimit) {
@@ -141,10 +138,7 @@ export const collectFilteredDocuments = <TDocument extends FrostpillarDocument>(
 
   for (const record of records) {
     const document = toStoredDocument<TDocument>(record.payload);
-    if (
-      isDocumentExpiredAt(document as Record<string, unknown>, expiryThreshold)
-    )
-      continue;
+    if (isDocumentExpiredAt(document, expiryThreshold)) continue;
     if (!emptyFilter && !matchesFilter(document, filter, ctx.caches)) continue;
     matched.push({ record, document });
     if (matched.length > ctx.maxMatchedDocuments) {
@@ -168,8 +162,7 @@ export const findOneByIdOptimized = async <
   if (record === null) return null;
   const doc = toStoredDocument<TDocument>(record.payload);
   const expiryThreshold = computeExpiryThreshold(ttl);
-  if (isDocumentExpiredAt(doc as Record<string, unknown>, expiryThreshold))
-    return null;
+  if (isDocumentExpiredAt(doc, expiryThreshold)) return null;
   return cloneDocument(doc);
 };
 
@@ -188,9 +181,7 @@ export const countMatchedRecords = async <
   let count = 0;
   for (const record of records) {
     const document = toStoredDocument<TDocument>(record.payload);
-    if (
-      isDocumentExpiredAt(document as Record<string, unknown>, expiryThreshold)
-    ) {
+    if (isDocumentExpiredAt(document, expiryThreshold)) {
       continue;
     }
     if (!emptyFilter && !matchesFilter(document, filter, ctx.caches)) continue;
