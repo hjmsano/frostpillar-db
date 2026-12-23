@@ -45,14 +45,14 @@ export const cloneProjectionSpec = (spec: ProjectionSpec): ProjectionSpec => {
     );
   }
 
-  return Object.fromEntries(normalizedEntries) as ProjectionSpec;
+  return Object.fromEntries<ProjectionSpec[string]>(normalizedEntries);
 };
 
 type ProjectionMode = 'exclude' | 'include';
 
 const resolveProjectionMode = (projection: ProjectionSpec): ProjectionMode => {
   for (const field in projection) {
-    if (!hasOwn(projection as Record<string, unknown>, field)) continue;
+    if (!hasOwn(projection, field)) continue;
     const value = (projection as Record<string, unknown>)[field];
     if (value === 1) {
       return 'include';
@@ -76,17 +76,13 @@ export const applyProjection = <TDocument extends FrostpillarDocument>(
     }
 
     for (const path in projection) {
-      if (!hasOwn(projection as Record<string, unknown>, path)) continue;
+      if (!hasOwn(projection, path)) continue;
       const value = (projection as Record<string, unknown>)[path];
       if (path === '_id' || value !== 1) {
         continue;
       }
 
-      const resolved = getValueByPath(
-        document as Record<string, unknown>,
-        path,
-        pathCache,
-      );
+      const resolved = getValueByPath(document, path, pathCache);
       if (resolved === PATH_NOT_FOUND) {
         continue;
       }
@@ -101,7 +97,7 @@ export const applyProjection = <TDocument extends FrostpillarDocument>(
 
   const projected = cloneDocument(document) as Record<string, unknown>;
   for (const path in projection) {
-    if (!hasOwn(projection as Record<string, unknown>, path)) continue;
+    if (!hasOwn(projection, path)) continue;
     const value = (projection as Record<string, unknown>)[path];
     if (value !== 0) {
       continue;

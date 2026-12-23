@@ -77,7 +77,10 @@ void test('inserting the same object twice yields records that do not alias each
   const collection = database.collection<NestedDocument>('docs');
 
   try {
-    const shared: NestedDocument = { name: 'Alice', profile: { city: 'Tokyo' } };
+    const shared: NestedDocument = {
+      name: 'Alice',
+      profile: { city: 'Tokyo' },
+    };
     const firstId = await collection.insert(shared);
     const secondId = await collection.insert(shared);
 

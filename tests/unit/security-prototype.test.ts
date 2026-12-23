@@ -22,13 +22,7 @@ void test('setValueByPath error does not leak field values', () => {
   const target = { secret: 42 };
 
   assert.throws(
-    () =>
-      setValueByPath(
-        target as Record<string, unknown>,
-        'secret.child',
-        'x',
-        pathCache,
-      ),
+    () => setValueByPath(target, 'secret.child', 'x', pathCache),
     (error: unknown) => {
       assert.ok(error instanceof ValidationError);
       assert.ok(!error.message.includes('42'));

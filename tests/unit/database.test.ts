@@ -320,7 +320,7 @@ void test('listCollections includes a TTL collection whose documents have all ex
   const database = new Database({});
 
   const sessions = database.collection<UserDoc>('sessions', { ttl: 1 });
-  await sessions.insert({ name: 'old' } as unknown as UserDoc);
+  await sessions.insert({ name: 'old' });
   // Let the document actually expire — `_createdAt` is server-controlled on
   // TTL collections (ADR-016) and can no longer be forged to fast-forward
   // expiry. listCollections() lists the collection regardless of whether its

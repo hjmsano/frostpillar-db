@@ -80,7 +80,7 @@ void test('cursor yields all documents matching toArray', async () => {
     const collected: UserDocument[] = [];
 
     for await (const document of users.find({ status: 'active' }).cursor()) {
-      collected.push(document as UserDocument);
+      collected.push(document);
     }
 
     assert.equal(collected.length, expected.length);
@@ -109,7 +109,7 @@ void test('cursor applies sort, skip, and limit', async () => {
     const collected: UserDocument[] = [];
 
     for await (const document of chain.cursor()) {
-      collected.push(document as UserDocument);
+      collected.push(document);
     }
 
     assert.equal(collected.length, expected.length);
@@ -134,7 +134,7 @@ void test('cursor applies projection', async () => {
     const collected: UserDocument[] = [];
 
     for await (const document of chain.cursor()) {
-      collected.push(document as UserDocument);
+      collected.push(document);
     }
 
     assert.equal(collected.length, 1);
@@ -157,7 +157,7 @@ void test('cursor yields empty for no matches', async () => {
     const collected: UserDocument[] = [];
 
     for await (const document of users.find({ status: 'suspended' }).cursor()) {
-      collected.push(document as UserDocument);
+      collected.push(document);
     }
 
     assert.equal(collected.length, 0);
@@ -179,7 +179,7 @@ void test('cursor yields defensive clones', async () => {
       .find({ status: 'active' })
       .sort({ name: 1 })
       .cursor()) {
-      documents.push(document as UserDocument);
+      documents.push(document);
     }
 
     documents[0].name = 'MUTATED';
@@ -190,7 +190,7 @@ void test('cursor yields defensive clones', async () => {
       .find({ status: 'active' })
       .sort({ name: 1 })
       .cursor()) {
-      documents2.push(document as UserDocument);
+      documents2.push(document);
     }
 
     assert.notEqual(documents2[0].name, 'MUTATED');

@@ -352,10 +352,7 @@ export class Collection<
       if (!result.changed) continue;
       this.validateOwnedDocument(result.document);
       if (
-        !(await this.context.datastore.replaceById(
-          record._id,
-          result.document as RecordPayload,
-        ))
+        !(await this.context.datastore.replaceById(record._id, result.document))
       )
         continue;
       this.emitChange(

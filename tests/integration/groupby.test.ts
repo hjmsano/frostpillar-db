@@ -394,8 +394,7 @@ void test('groupBy throws ValidationError for duplicate field paths in array', a
     await seedUsers(users);
 
     await assert.rejects(
-      () =>
-        users.find().groupBy(['dept', 'dept'], { count: { $count: true } }),
+      () => users.find().groupBy(['dept', 'dept'], { count: { $count: true } }),
       ValidationError,
     );
   } finally {
@@ -413,9 +412,7 @@ void test('groupBy array form is unaffected by caller mutating the field array m
     const fields = ['dept', 'profile.city'];
     // Do not await yet: validateGroupByField copies `fields` synchronously
     // before the internal fetch await, so mutations below cannot leak in.
-    const pending = users
-      .find({})
-      .groupBy(fields, { count: { $count: true } });
+    const pending = users.find({}).groupBy(fields, { count: { $count: true } });
     fields[0] = 'status';
     fields.length = 1;
 
@@ -574,8 +571,7 @@ void test('groupBy $stdDevPop/$stdDevSamp/$variancePop/$varianceSamp accumulator
     const eng = result.find((group) => group._key === 'eng');
     assert.ok(eng);
     const mean = (80 + 100 + 200) / 3;
-    const sumSqDev =
-      (80 - mean) ** 2 + (100 - mean) ** 2 + (200 - mean) ** 2;
+    const sumSqDev = (80 - mean) ** 2 + (100 - mean) ** 2 + (200 - mean) ** 2;
     const expectedVarPop = sumSqDev / 3;
     const expectedVarSamp = sumSqDev / 2;
     assert.ok(Math.abs((eng.varPop as number) - expectedVarPop) < 1e-9);
@@ -669,7 +665,7 @@ void test('groupBy accumulator field path validation errors for $stdDevPop/$stdD
         () =>
           users.find().groupBy('dept', {
             result: { [op]: '__proto__.x' },
-          } as unknown as GroupAccumulators),
+          }),
         ValidationError,
         `Expected ValidationError for ${op} with reserved field path`,
       );
@@ -693,7 +689,7 @@ void test('groupBy accumulator entry with $stdDevPop and another key still enfor
             $stdDevPop: 'salary',
             $variancePop: 'salary',
           },
-        } as unknown as GroupAccumulators),
+        }),
       ValidationError,
     );
   } finally {
@@ -1088,7 +1084,7 @@ void test('groupBy $first/$last operand validation: non-string operand rejected'
           () =>
             users.find().groupBy('dept', {
               result: { [op]: badOperand },
-            } as unknown as GroupAccumulators),
+            }),
           ValidationError,
           `Expected ValidationError for ${op} with operand ${JSON.stringify(badOperand)}`,
         );
@@ -1111,7 +1107,7 @@ void test('groupBy $first/$last operand validation: bad field path rejected', as
         () =>
           users.find().groupBy('dept', {
             result: { [op]: '__proto__.x' },
-          } as unknown as GroupAccumulators),
+          }),
         ValidationError,
         `Expected ValidationError for ${op} with reserved field path`,
       );
@@ -1119,7 +1115,7 @@ void test('groupBy $first/$last operand validation: bad field path rejected', as
         () =>
           users.find().groupBy('dept', {
             result: { [op]: '' },
-          } as unknown as GroupAccumulators),
+          }),
         ValidationError,
         `Expected ValidationError for ${op} with empty field path`,
       );
@@ -1140,7 +1136,7 @@ void test('groupBy $first/$last: exactly-one-accumulator-key rule still enforced
       () =>
         users.find().groupBy('dept', {
           result: { $first: 'name', $last: 'name' },
-        } as unknown as GroupAccumulators),
+        }),
       ValidationError,
     );
   } finally {
@@ -1275,7 +1271,7 @@ void test('groupBy $countDistinct operand validation: bad field path rejected', 
       () =>
         users.find().groupBy('dept', {
           result: { $countDistinct: '__proto__.x' },
-        } as unknown as GroupAccumulators),
+        }),
       ValidationError,
       'Expected ValidationError for $countDistinct with reserved field path',
     );
@@ -1283,7 +1279,7 @@ void test('groupBy $countDistinct operand validation: bad field path rejected', 
       () =>
         users.find().groupBy('dept', {
           result: { $countDistinct: '' },
-        } as unknown as GroupAccumulators),
+        }),
       ValidationError,
       'Expected ValidationError for $countDistinct with empty field path',
     );
@@ -1303,7 +1299,7 @@ void test('groupBy $countDistinct: exactly-one-accumulator-key rule still enforc
       () =>
         users.find().groupBy('dept', {
           result: { $countDistinct: 'profile.city', $first: 'name' },
-        } as unknown as GroupAccumulators),
+        }),
       ValidationError,
     );
   } finally {
@@ -1544,7 +1540,7 @@ void test('groupBy $push operand validation: bad field path rejected', async () 
       () =>
         users.find().groupBy('dept', {
           result: { $push: '__proto__.x' },
-        } as unknown as GroupAccumulators),
+        }),
       ValidationError,
       'Expected ValidationError for $push with reserved field path',
     );
@@ -1552,7 +1548,7 @@ void test('groupBy $push operand validation: bad field path rejected', async () 
       () =>
         users.find().groupBy('dept', {
           result: { $push: '' },
-        } as unknown as GroupAccumulators),
+        }),
       ValidationError,
       'Expected ValidationError for $push with empty field path',
     );
@@ -1572,7 +1568,7 @@ void test('groupBy $push: exactly-one-accumulator-key rule still enforced', asyn
       () =>
         users.find().groupBy('dept', {
           result: { $push: 'name', $last: 'name' },
-        } as unknown as GroupAccumulators),
+        }),
       ValidationError,
     );
   } finally {
@@ -1758,7 +1754,7 @@ void test('groupBy $addToSet operand validation: bad field path rejected', async
       () =>
         users.find().groupBy('dept', {
           result: { $addToSet: '__proto__.x' },
-        } as unknown as GroupAccumulators),
+        }),
       ValidationError,
       'Expected ValidationError for $addToSet with reserved field path',
     );
@@ -1766,7 +1762,7 @@ void test('groupBy $addToSet operand validation: bad field path rejected', async
       () =>
         users.find().groupBy('dept', {
           result: { $addToSet: '' },
-        } as unknown as GroupAccumulators),
+        }),
       ValidationError,
       'Expected ValidationError for $addToSet with empty field path',
     );
@@ -1786,7 +1782,7 @@ void test('groupBy $addToSet: exactly-one-accumulator-key rule still enforced', 
       () =>
         users.find().groupBy('dept', {
           result: { $addToSet: 'profile.city', $first: 'name' },
-        } as unknown as GroupAccumulators),
+        }),
       ValidationError,
     );
   } finally {

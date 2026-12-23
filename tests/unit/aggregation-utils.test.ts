@@ -34,8 +34,7 @@ interface Doc extends FrostpillarDocument {
 const doc = (
   id: string,
   fields: Record<string, unknown>,
-): FrostpillarStoredDocument<Doc> =>
-  ({ _id: id, ...fields }) as FrostpillarStoredDocument<Doc>;
+): FrostpillarStoredDocument<Doc> => ({ _id: id, ...fields });
 
 // ---------------------------------------------------------------------------
 // validateAggregationField
@@ -340,13 +339,10 @@ void test('computeCountDistinct throws when primitive values exceed MAX_DISTINCT
   const docs = Array.from({ length: MAX_DISTINCT_COUNT + 1 }, (_, i) =>
     doc(String(i), { value: i }),
   );
-  assert.throws(
-    () => computeCountDistinct(docs, 'value', pathCache),
-    {
-      constructor: ValidationError,
-      message: `countDistinct() result exceeds maximum of ${String(MAX_DISTINCT_COUNT)} unique values.`,
-    },
-  );
+  assert.throws(() => computeCountDistinct(docs, 'value', pathCache), {
+    constructor: ValidationError,
+    message: `countDistinct() result exceeds maximum of ${String(MAX_DISTINCT_COUNT)} unique values.`,
+  });
 });
 
 void test('computeCountDistinct uses a custom cap error context when provided', () => {
@@ -372,7 +368,10 @@ void test('computeCountDistinct throws at the identical boundary as computeDisti
   const atLimit = Array.from({ length: MAX_DISTINCT_COUNT }, (_, i) =>
     doc(String(i), { value: i }),
   );
-  assert.equal(computeCountDistinct(atLimit, 'value', pathCache), MAX_DISTINCT_COUNT);
+  assert.equal(
+    computeCountDistinct(atLimit, 'value', pathCache),
+    MAX_DISTINCT_COUNT,
+  );
 
   const overLimit = [...atLimit, doc('extra', { value: 'one-too-many' })];
   assert.throws(
@@ -411,11 +410,20 @@ void test('computeCountDistinct equals computeDistinct(docs, field, cache).lengt
   }[] = [
     { docs: [], field: 'value' },
     {
-      docs: [doc('1', { value: 'a' }), doc('2', { value: 'b' }), doc('3', { value: 'a' })],
+      docs: [
+        doc('1', { value: 'a' }),
+        doc('2', { value: 'b' }),
+        doc('3', { value: 'a' }),
+      ],
       field: 'value',
     },
     {
-      docs: [doc('1', { value: 1 }), doc('2', {}), doc('3', { value: undefined }), doc('4', { value: 2 })],
+      docs: [
+        doc('1', { value: 1 }),
+        doc('2', {}),
+        doc('3', { value: undefined }),
+        doc('4', { value: 2 }),
+      ],
       field: 'value',
     },
     {
@@ -553,18 +561,9 @@ void test('validatePercentile accepts a mid-range fraction', () => {
 });
 
 void test('validatePercentile rejects non-number input', () => {
-  assert.throws(
-    () => validatePercentile('0.5' as unknown as number),
-    ValidationError,
-  );
-  assert.throws(
-    () => validatePercentile(null as unknown as number),
-    ValidationError,
-  );
-  assert.throws(
-    () => validatePercentile(undefined as unknown as number),
-    ValidationError,
-  );
+  assert.throws(() => validatePercentile('0.5'), ValidationError);
+  assert.throws(() => validatePercentile(null), ValidationError);
+  assert.throws(() => validatePercentile(undefined), ValidationError);
 });
 
 void test('validatePercentile rejects NaN', () => {
@@ -588,10 +587,7 @@ void test('validatePercentile rejects out-of-range values', () => {
 });
 
 void test('validatePercentile rejects arrays', () => {
-  assert.throws(
-    () => validatePercentile([0.5] as unknown as number),
-    ValidationError,
-  );
+  assert.throws(() => validatePercentile([0.5] as unknown), ValidationError);
 });
 
 // ---------------------------------------------------------------------------

@@ -8,8 +8,14 @@ By participating, you agree to abide by our
 
 ## Prerequisites
 
-- **Node.js** `>= 24.0.0`
-- **pnpm** `>= 10.0.0` (enable with `corepack enable`)
+- **Node.js** 26 (see `.nvmrc`)
+- **pnpm** 12 (the exact version is pinned in `package.json`)
+
+The published package supports Node.js 24 and later, and CI tests both versions.
+
+Instead of installing these tools, you can open the repository in VS Code or
+GitHub Codespaces and choose **Reopen in Container**. The Dev Container
+installs the dependencies for you.
 
 ## Getting Started
 
@@ -56,6 +62,9 @@ Record architectural decisions as ADRs in [`docs/adr/`](./docs/adr/).
 - **Minimal runtime dependencies.** Only the Frostpillar package family is
   permitted as a runtime dependency; everything else belongs in
   `devDependencies`.
+- **Pinned versions.** Development dependencies use exact versions, and GitHub
+  Actions use full commit SHAs. Dependabot proposes updates, and they merge
+  automatically when all checks pass.
 - **Keep both READMEs in sync.** User-facing changes must update
   [`README.md`](./README.md) (English) and [`README-JA.md`](./README-JA.md)
   (Japanese).

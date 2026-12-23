@@ -240,7 +240,10 @@ void test('field path rejects __defineGetter__ segment', () => {
 void test('$regex rejects an unrolled ambiguous alternation with no quantifier characters (5 groups)', () => {
   const document = { _id: 'u1', name: 'Alice' };
   const pattern = '(a|aa)'.repeat(5) + 'c';
-  assert.ok(!/[+*?{]/.test(pattern), 'pattern must contain no quantifier characters');
+  assert.ok(
+    !/[+*?{]/.test(pattern),
+    'pattern must contain no quantifier characters',
+  );
   assert.throws(
     () => matchesFilter(document, { name: { $regex: pattern } }, caches),
     ValidationError,
@@ -327,7 +330,11 @@ void test('$regex rejects the actual round-2 repro: ^(a{1,10}){1,10}$', () => {
   const document = { _id: 'u1', name: 'a'.repeat(44) };
   assert.throws(
     () =>
-      matchesFilter(document, { name: { $regex: '^(a{1,10}){1,10}$' } }, caches),
+      matchesFilter(
+        document,
+        { name: { $regex: '^(a{1,10}){1,10}$' } },
+        caches,
+      ),
     ValidationError,
   );
 });

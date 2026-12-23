@@ -240,10 +240,7 @@ export class ResultChain<
   }
 
   /** `p` and `field` are validated before documents are fetched. */
-  public async percentile(
-    field: string,
-    p: number,
-  ): Promise<number | null> {
+  public async percentile(field: string, p: number): Promise<number | null> {
     const validatedP = validatePercentile(p);
     const values = await this.getNumericValues(field);
     return computePercentile(values, validatedP);

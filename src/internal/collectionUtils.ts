@@ -94,12 +94,7 @@ export const getExpiredRecordIds = (
   const expiredIds: KeyedRecord<unknown>['_id'][] = [];
   for (const record of records) {
     const document = toStoredDocument(record.payload);
-    if (
-      isDocumentExpiredAt(
-        document as Record<string, unknown>,
-        expiryThreshold,
-      )
-    ) {
+    if (isDocumentExpiredAt(document, expiryThreshold)) {
       expiredIds.push(record._id);
     }
   }
@@ -148,7 +143,7 @@ export const prepareInsertRecord = <TDocument extends FrostpillarDocument>(
   return {
     id,
     payload,
-    record: { key: id, payload: payload as RecordPayload },
+    record: { key: id, payload },
   };
 };
 

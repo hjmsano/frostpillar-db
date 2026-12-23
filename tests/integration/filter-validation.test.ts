@@ -236,29 +236,19 @@ void test('$and/$or reject non-object operands instead of matching all', async (
     await col.insert({ _id: 'a', x: 1 });
 
     await assert.rejects(
-      () =>
-        col.find({ $and: [1] } as unknown as Record<string, unknown>).toArray(),
+      () => col.find({ $and: [1] }).toArray(),
       ValidationError,
     );
     await assert.rejects(
-      () =>
-        col
-          .find({ $or: ['x'] } as unknown as Record<string, unknown>)
-          .toArray(),
+      () => col.find({ $or: ['x'] }).toArray(),
       ValidationError,
     );
     await assert.rejects(
-      () =>
-        col
-          .find({ $and: [[]] } as unknown as Record<string, unknown>)
-          .toArray(),
+      () => col.find({ $and: [[]] }).toArray(),
       ValidationError,
     );
     await assert.rejects(
-      () =>
-        col
-          .find({ $or: [null] } as unknown as Record<string, unknown>)
-          .toArray(),
+      () => col.find({ $or: [null] }).toArray(),
       ValidationError,
     );
   } finally {

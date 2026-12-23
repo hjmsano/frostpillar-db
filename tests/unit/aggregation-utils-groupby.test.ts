@@ -27,8 +27,7 @@ interface Doc extends FrostpillarDocument {
 const doc = (
   id: string,
   fields: Record<string, unknown>,
-): FrostpillarStoredDocument<Doc> =>
-  ({ _id: id, ...fields }) as FrostpillarStoredDocument<Doc>;
+): FrostpillarStoredDocument<Doc> => ({ _id: id, ...fields });
 
 // ---------------------------------------------------------------------------
 // computeGroupBy — validation and empty-group behavior
@@ -141,7 +140,7 @@ void test('computeGroupBy throws ValidationError when accumulator operand is not
           computeGroupBy(
             [],
             'category',
-            { result: { [op]: operand } } as unknown as GroupAccumulators,
+            { result: { [op]: operand } },
             pathCache,
           ),
         ValidationError,
@@ -695,7 +694,7 @@ void test('computeGroupBy throws when $percentile "field" is invalid', () => {
         'category',
         {
           result: { $percentile: { field: '__proto__', p: 0.5 } },
-        } as unknown as GroupAccumulators,
+        },
         pathCache,
       ),
     ValidationError,
@@ -758,7 +757,7 @@ void test('computeGroupBy $percentile entry still enforces exactly-one-accumulat
             $percentile: { field: 'score', p: 0.5 },
             $median: 'score',
           },
-        } as unknown as GroupAccumulators,
+        },
         pathCache,
       ),
     ValidationError,
@@ -876,7 +875,7 @@ void test('computeGroupBy rejects reserved field path for $stdDevPop/$stdDevSamp
         computeGroupBy(
           [],
           'category',
-          { result: { [op]: '__proto__.x' } } as unknown as GroupAccumulators,
+          { result: { [op]: '__proto__.x' } },
           pathCache,
         ),
       ValidationError,
@@ -893,7 +892,7 @@ void test('computeGroupBy $stdDevPop entry still enforces exactly-one-accumulato
         'category',
         {
           result: { $stdDevPop: 'score', $variancePop: 'score' },
-        } as unknown as GroupAccumulators,
+        },
         pathCache,
       ),
     ValidationError,
@@ -916,8 +915,7 @@ interface FirstLastDoc extends FrostpillarDocument {
 const flDoc = (
   id: string,
   fields: Record<string, unknown>,
-): FrostpillarStoredDocument<FirstLastDoc> =>
-  ({ _id: id, ...fields }) as FrostpillarStoredDocument<FirstLastDoc>;
+): FrostpillarStoredDocument<FirstLastDoc> => ({ _id: id, ...fields });
 
 void test('computeGroupBy $first/$last select value.of the first/last document in input (array) order', () => {
   const docs = [
@@ -1073,7 +1071,7 @@ void test('computeGroupBy throws ValidationError when $first/$last operand is no
           computeGroupBy(
             [],
             'category',
-            { result: { [op]: operand } } as unknown as GroupAccumulators,
+            { result: { [op]: operand } },
             pathCache,
           ),
         ValidationError,
@@ -1090,7 +1088,7 @@ void test('computeGroupBy rejects reserved field path for $first/$last accumulat
         computeGroupBy(
           [],
           'category',
-          { result: { [op]: '__proto__.x' } } as unknown as GroupAccumulators,
+          { result: { [op]: '__proto__.x' } },
           pathCache,
         ),
       ValidationError,
@@ -1107,7 +1105,7 @@ void test('computeGroupBy $first entry still enforces exactly-one-accumulator-ke
         'category',
         {
           result: { $first: 'value', $last: 'value' },
-        } as unknown as GroupAccumulators,
+        },
         pathCache,
       ),
     ValidationError,
@@ -1273,7 +1271,7 @@ void test('computeGroupBy rejects reserved/bad field path for $countDistinct acc
         'category',
         {
           result: { $countDistinct: '__proto__.x' },
-        } as unknown as GroupAccumulators,
+        },
         pathCache,
       ),
     ValidationError,
@@ -1284,7 +1282,7 @@ void test('computeGroupBy rejects reserved/bad field path for $countDistinct acc
       computeGroupBy(
         [],
         'category',
-        { result: { $countDistinct: '' } } as unknown as GroupAccumulators,
+        { result: { $countDistinct: '' } },
         pathCache,
       ),
     ValidationError,
@@ -1300,7 +1298,7 @@ void test('computeGroupBy $countDistinct entry still enforces exactly-one-accumu
         'category',
         {
           result: { $countDistinct: 'value', $first: 'value' },
-        } as unknown as GroupAccumulators,
+        },
         pathCache,
       ),
     ValidationError,
@@ -1484,7 +1482,7 @@ void test('computeGroupBy rejects reserved/bad field path for $push accumulator'
       computeGroupBy(
         [],
         'category',
-        { result: { $push: '__proto__.x' } } as unknown as GroupAccumulators,
+        { result: { $push: '__proto__.x' } },
         pathCache,
       ),
     ValidationError,
@@ -1500,7 +1498,7 @@ void test('computeGroupBy $push entry still enforces exactly-one-accumulator-key
         'category',
         {
           result: { $push: 'value', $last: 'value' },
-        } as unknown as GroupAccumulators,
+        },
         pathCache,
       ),
     ValidationError,
@@ -1659,7 +1657,7 @@ void test('computeGroupBy rejects reserved/bad field path for $addToSet accumula
         'category',
         {
           result: { $addToSet: '__proto__.x' },
-        } as unknown as GroupAccumulators,
+        },
         pathCache,
       ),
     ValidationError,
@@ -1675,7 +1673,7 @@ void test('computeGroupBy $addToSet entry still enforces exactly-one-accumulator
         'category',
         {
           result: { $addToSet: 'value', $first: 'value' },
-        } as unknown as GroupAccumulators,
+        },
         pathCache,
       ),
     ValidationError,

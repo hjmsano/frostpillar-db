@@ -398,10 +398,7 @@ void test('countDistinct throws ValidationError for empty field', async () => {
   try {
     await seedUsers(users);
 
-    await assert.rejects(
-      () => users.find().countDistinct(''),
-      ValidationError,
-    );
+    await assert.rejects(() => users.find().countDistinct(''), ValidationError);
   } finally {
     await database.close();
   }
@@ -418,10 +415,7 @@ void test('countDistinct validates field eagerly before checking closed database
   // Invalid field must surface as ValidationError, not ClosedDatabaseError,
   // proving field validation runs before the closed-database check -- the
   // same eager-validation ordering as the other aggregation terminals.
-  await assert.rejects(
-    () => chain.countDistinct('__proto__'),
-    ValidationError,
-  );
+  await assert.rejects(() => chain.countDistinct('__proto__'), ValidationError);
 });
 
 void test('countDistinct is order-insensitive: identical with and without a preceding .sort()', async () => {
@@ -461,8 +455,12 @@ void test('countDistinct equals distinct(field).length for a filtered set', asyn
   try {
     await seedUsers(users);
 
-    const distinctValues = await users.find({ dept: 'eng' }).distinct('profile.city');
-    const count = await users.find({ dept: 'eng' }).countDistinct('profile.city');
+    const distinctValues = await users
+      .find({ dept: 'eng' })
+      .distinct('profile.city');
+    const count = await users
+      .find({ dept: 'eng' })
+      .countDistinct('profile.city');
     assert.equal(count, distinctValues.length);
   } finally {
     await database.close();
@@ -634,9 +632,7 @@ void test('aggregation terminals ignore skip/limit when no sort is present', asy
 
 void test('stdDevPop/stdDevSamp/variancePop/varianceSamp compute correct values with filter', async () => {
   const database = new Database({});
-  const scores = database.collection<{ _id?: string; score: number }>(
-    'scores',
-  );
+  const scores = database.collection<{ _id?: string; score: number }>('scores');
 
   try {
     // [2, 4, 4, 4, 5, 5, 7, 9]: mean=5, sum sq dev=32
@@ -722,10 +718,7 @@ void test('stdDevPop/stdDevSamp/variancePop/varianceSamp throw ValidationError f
     await assert.rejects(() => users.find().stdDevPop(''), ValidationError);
     await assert.rejects(() => users.find().stdDevSamp(''), ValidationError);
     await assert.rejects(() => users.find().variancePop(''), ValidationError);
-    await assert.rejects(
-      () => users.find().varianceSamp(''),
-      ValidationError,
-    );
+    await assert.rejects(() => users.find().varianceSamp(''), ValidationError);
   } finally {
     await database.close();
   }
@@ -745,10 +738,7 @@ void test('stdDevPop/stdDevSamp/variancePop/varianceSamp validate field eagerly 
   await assert.rejects(() => chain.stdDevPop('__proto__'), ValidationError);
   await assert.rejects(() => chain.stdDevSamp('__proto__'), ValidationError);
   await assert.rejects(() => chain.variancePop('__proto__'), ValidationError);
-  await assert.rejects(
-    () => chain.varianceSamp('__proto__'),
-    ValidationError,
-  );
+  await assert.rejects(() => chain.varianceSamp('__proto__'), ValidationError);
 });
 
 void test('result chain supports stdDevPop/stdDevSamp/variancePop/varianceSamp reuse across multiple calls', async () => {
@@ -801,10 +791,7 @@ void test('distinct follows .sort() order (ascending) when a sort precedes it', 
     ]);
 
     // Ascending by rank: 2(a,1), 3(c,2), 1(b,3), 4(a,4 dup) -> a, c, b.
-    const asc = await ranked
-      .find({})
-      .sort({ rank: 1 })
-      .distinct('category');
+    const asc = await ranked.find({}).sort({ rank: 1 }).distinct('category');
     assert.deepEqual(asc, ['a', 'c', 'b']);
   } finally {
     await database.close();
@@ -824,10 +811,7 @@ void test('distinct follows .sort() order (descending) when a sort precedes it',
     ]);
 
     // Descending by rank: 4(a,4), 1(b,3), 3(c,2), 2(a,1 dup) -> a, b, c.
-    const desc = await ranked
-      .find({})
-      .sort({ rank: -1 })
-      .distinct('category');
+    const desc = await ranked.find({}).sort({ rank: -1 }).distinct('category');
     assert.deepEqual(desc, ['a', 'b', 'c']);
   } finally {
     await database.close();
@@ -894,10 +878,7 @@ void test('distinct places missing-sort-field documents per spec 03 §1.2 order'
     assert.deepEqual(asc, ['y', 'z', 'x']);
 
     // Descending: existing values first (descending), missing last -> x, z, y.
-    const desc = await ranked
-      .find({})
-      .sort({ rank: -1 })
-      .distinct('category');
+    const desc = await ranked.find({}).sort({ rank: -1 }).distinct('category');
     assert.deepEqual(desc, ['x', 'z', 'y']);
   } finally {
     await database.close();
@@ -912,10 +893,7 @@ void test('regression: distinct and groupBy without .sort() are byte-identical t
     await seedUsers(users);
 
     // distinct: storage-order first occurrence, unaffected by ADR-020.
-    assert.deepEqual(await users.find({}).distinct('dept'), [
-      'eng',
-      'design',
-    ]);
+    assert.deepEqual(await users.find({}).distinct('dept'), ['eng', 'design']);
 
     const grouped = await users.find({}).groupBy('dept', {
       count: { $count: true },
@@ -1007,18 +985,12 @@ void test('regression: numeric aggregation terminals are identical with and with
     const baselineVariancePop = await noSort.variancePop('value');
     assert.equal(await sortAsc.variancePop('value'), baselineVariancePop);
     assert.equal(await sortDesc.variancePop('value'), baselineVariancePop);
-    assert.equal(
-      await sortByGroup.variancePop('value'),
-      baselineVariancePop,
-    );
+    assert.equal(await sortByGroup.variancePop('value'), baselineVariancePop);
 
     const baselineVarianceSamp = await noSort.varianceSamp('value');
     assert.equal(await sortAsc.varianceSamp('value'), baselineVarianceSamp);
     assert.equal(await sortDesc.varianceSamp('value'), baselineVarianceSamp);
-    assert.equal(
-      await sortByGroup.varianceSamp('value'),
-      baselineVarianceSamp,
-    );
+    assert.equal(await sortByGroup.varianceSamp('value'), baselineVarianceSamp);
   } finally {
     await database.close();
   }

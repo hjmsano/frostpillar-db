@@ -172,12 +172,7 @@ const makeComparator = <TDocument extends FrostpillarDocument>(
 ) => number) => {
   return (a, b) => {
     for (const [path, direction] of sortEntries) {
-      const compared = compareByPath(
-        a as Record<string, unknown>,
-        b as Record<string, unknown>,
-        path,
-        pathCache,
-      );
+      const compared = compareByPath(a, b, path, pathCache);
       if (compared !== 0) {
         return direction === 1 ? compared : -compared;
       }

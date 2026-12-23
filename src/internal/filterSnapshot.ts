@@ -169,7 +169,7 @@ const snapshotRootFilter = (
     0,
     { maxDepth, valueName: 'Filter' },
     true,
-  ) as Filter;
+  );
 };
 
 /**
